@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>タイピング・禅：般若心経 全文写経</title>
+    <style>
+        :root {
+            --bg-color: #0a0a0a;
+            --text-color: #d4d4d4;
+            --accent-color: #ffd700; /* 黄金色 */
+            --correct-color: #ffd700;
+            --error-color: #ff4d4d;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: "Hiragino Mincho ProN", "MS Mincho", serif;
+            transition: background 3s ease, color 3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        body.enlightened {
+            background-color: #fdf5e6;
+            background-image: radial-gradient(circle, #ffffff 0%, #fff8dc 60%, #ffd700 100%);
+            color: #332b00;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 90%;
+            padding: 40px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        /* 統計表示 */
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            color: var(--accent-color);
+        }
+
+        /* 写経エリア */
+        #sutra-display {
+            font-size: 1.4rem;
+            line-height: 2;
+            text-align: justify;
+            margin: 30px 0;
+            padding: 20px;
+            border: 1px solid #333;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 5px;
+            min-height: 300px;
+            word-break: break-all;
+            user-select: none;
+        }
+
+        .char { color: #555; }
+        .char.correct { color: var(--correct-color); text-shadow: 0 0 8px var(--accent-color); }
+        .char.current { background-color: #333; text-decoration: underline; color: #fff; }
+        body.enlightened .char.correct { color: #8b4513; text-shadow: none; }
+
+        /* 入力エリア */
+        #input-field {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.2rem;
+            background: transparent;
+            border: 2px solid #444;
+            color: white;
+            text-align: center;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        #input-field:focus { border-color: var(--accent-color); }
+        body.enlightened #input-field { display: none; }
+
+        /* 広告エリア */
+        .ad-slot { margin: 20px 0; }
+
+        /* リザルト・SNSシェア */
+        #result-area {
+            display: none;
+            margin-top: 30px;
+            padding: 30px;
+            border: 2px solid var(--accent-color);
+            background: rgba(255, 255, 255, 0.1);
+            animation: fadeIn 2s;
+        }
+
+        .share-button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 24px;
+            background-color: #1da1f2; /* X color */
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+        .share-button:hover { transform: scale(1.05); }
+
+        footer {
+            margin-top: auto;
+            width: 100%;
+            padding: 30px;
+            background: rgba(0,0,0,0.8);
+            font-size: 0.8rem;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>タイピング・禅：全文写経</h1>
+    
+    <div class="stats">
+        <div id="timer">時間: 00:00</div>
+        <div id="virtue-count">徳: 0</div>
+        <div id="progress">進捗: 0%</div>
+    </div>
+
+    <div class="ad-slot">
+        <a href="https://px.a8.net/svt/ejp?a8mat=45FY5Z+44UE0I+25KS+6EU6P" rel="nofollow">
+        <img border="0" width="300" height="250" alt="" src="https://www29.a8.net/svt/bgt?aid=251006903250&wid=001&eno=01&mid=s00000010054001077000&mc=1"></a>
+        <img border="0" width="1" height="1" src="https://www12.a8.net/0.gif?a8mat=45FY5Z+44UE0I+25KS+6EU6P" alt="">
+    </div>
+
+    <div id="sutra-display"></div>
+    
+    <input type="text" id="input-field" placeholder="（ひらがなで入力）まーかーはんーにゃー..." autocomplete="off">
+
+    <div id="result-area">
+        <h2>祝・成道</h2>
+        <p id="final-stats"></p>
+        <a id="share-x" class="share-button" target="_blank">𝕏で悟りを報告する</a>
+    </div>
+</div>
+
+<footer>
+    <div style="max-width: 600px; margin: 0 auto; text-align: left;">
+        <h3>プライバシーポリシー</h3>
+        <p>本サイトは、利用者のタイピング内容や結果をサーバーに保存しません。タイム計測はブラウザ上のJavaScriptのみで実行されます。掲載されている広告（A8.net）はクッキーを利用する場合があります。利用状況の統計、及びSNSシェア機能以外で外部へデータを送信することはありません。</p>
+    </div>
+</footer>
+
+<script>
+    // 般若心経（読み）全文
+    const fullSutra = "まーかーはんーにゃーはーらーみーたーしんぎょうかんじざいぼさつぎょうじんはんにゃはらみったじしょうけんごおんかいくうどいっさいくやくしゃりししきふいくうくうふいしきしきそくぜくうくうそくぜしきじゅそうぎょうしきやくぶにょぜしゃりしぜほうくうそうふしょうふめつふくふじょうふぞうふげんぜこくうちゅうむしきむじゅそうぎょうしきむげんにびぜっしんにむしきしょうこうみそくほうむげんかいないしむいしきかいろむむみょうやくむむみょうじんないしむろうしやくむろうしじんむくしゅうめつどうむちやくむとくいむしょとくこぼだいさったえはんにゃはらみったこしんむけいげむけいげこむうくふおんりいっさいてんどうむそうくぎょうねはんさんぜしょぶつえはんにゃはらみったことくあのおくたらさんみゃくさんぼだいこちはんにゃはらみったぜだいじんしゅぜだいみょうしゅぜむじょうしゅぜむとうどうしゅのうじょいっさいくしんじつふこぜせつはんにゃはらみったしゅそくせつしゅわつぎゃていぎゃていはーらーぎゃていはらそうぎゃていぼじそわかはんーにゃーしんぎょう";
+    
+    // 表示用テキスト（漢字混じり）
+    const displaySutra = "摩訶般若波羅蜜多心経観自在菩薩行深般若波羅蜜多時照見五蘊皆空度一切苦厄舎利子色不異空空不異色色即 community 是空空即是色受想行識亦復如是舎利子是諸法空相不生不滅不垢不浄不増不減是故空中無色無受想行識無眼耳鼻舌身意無色声香味触法無眼界乃至無意識界無無明亦無無明尽乃至無老死亦無老死尽無苦集滅道無智亦無得以無所得故菩提薩埵依般若波羅蜜多故心無罣礙無罣礙故無有恐怖遠離一切顛倒夢想究竟涅槃三世諸仏依般若波羅蜜多故得阿耨多羅三藐三菩提故知般若波羅蜜多是大神呪是大明呪是無上呪是無等等呪能除一切苦真実不虚故説般若波羅蜜多呪即説呪曰掲諦掲諦波羅掲諦波羅僧掲諦菩提薩婆訶般若心経";
+
+    let currentIndex = 0;
+    let startTime = null;
+    let timerInterval = null;
+    let virtue = 0;
+
+    const sutraDisplay = document.getElementById('sutra-display');
+    const inputField = document.getElementById('input-field');
+    const timerDisplay = document.getElementById('timer');
+    const virtueDisplay = document.getElementById('virtue-count');
+    const progressDisplay = document.getElementById('progress');
+    const resultArea = document.getElementById('result-area');
+
+    // 初期化：一文字ずつspanで囲む
+    function init() {
+        sutraDisplay.innerHTML = fullSutra.split('').map((char, i) => 
+            `<span class="char" id="char-${i}">${char}</span>`
+        ).join('');
+        updateHighlight();
+    }
+
+    function updateHighlight() {
+        document.querySelectorAll('.char').forEach(el => el.classList.remove('current'));
+        const currentEl = document.getElementById(`char-${currentIndex}`);
+        if (currentEl) currentEl.classList.add('current');
+    }
+
+    inputField.addEventListener('input', (e) => {
+        if (!startTime) {
+            startTime = new Date();
+            startTimer();
+        }
+
+        const val = e.target.value;
+        const targetChar = fullSutra[currentIndex];
+
+        if (val.endsWith(targetChar)) {
+            // 正解
+            document.getElementById(`char-${currentIndex}`).classList.add('correct');
+            currentIndex++;
+            virtue += 10;
+            e.target.value = ""; // 入力欄をクリア
+            
+            // 進捗更新
+            const progress = Math.floor((currentIndex / fullSutra.length) * 100);
+            progressDisplay.innerText = `進捗: ${progress}%`;
+            virtueDisplay.innerText = `徳: ${virtue}`;
+
+            if (currentIndex >= fullSutra.length) {
+                finish();
+            } else {
+                updateHighlight();
+            }
+        }
+    });
+
+    function startTimer() {
+        timerInterval = setInterval(() => {
+            const now = new Date();
+            const diff = Math.floor((now - startTime) / 1000);
+            const m = String(Math.floor(diff / 60)).padStart(2, '0');
+            const s = String(diff % 60).padStart(2, '0');
+            timerDisplay.innerText = `時間: ${m}:${s}`;
+        }, 1000);
+    }
+
+    function finish() {
+        clearInterval(timerInterval);
+        document.body.classList.add('enlightened');
+        resultArea.style.display = 'block';
+        
+        const timeStr = timerDisplay.innerText.replace('時間: ', '');
+        const finalMsg = `タイム: ${timeStr} | 獲得した徳: ${virtue}`;
+        document.getElementById('final-stats').innerText = finalMsg;
+
+        // SNSシェアリンク作成
+        const tweetText = encodeURIComponent(`【タイピング・禅】般若心経 全文を写経し、悟りを開きました。\n徳: ${virtue}\nタイム: ${timeStr}\n#タイピング禅 #般若心経`);
+        const tweetUrl = `https://twitter.com/intent/tweet?text=${tweetText}`;
+        document.getElementById('share-x').href = tweetUrl;
+        
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+
+    init();
+</script>
+
+</body>
+</html>
